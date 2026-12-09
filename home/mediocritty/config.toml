@@ -1,0 +1,45 @@
+lines_per_notch = 3.0
+multi_click_window_ms = 400
+autoscroll_interval_ms = 25
+autoscroll_speed = 1.0
+
+[theme]
+background = "#1b1d20"
+foreground = "#c9cdd1"
+cursor = "#d4d6d8"
+dim_strength = 0.66
+opacity = 0.98
+blur = 4
+
+[theme.palette]
+black = "#26292d"
+red = "#b8504a"
+green = "#8f9a6a"
+yellow = "#c4a674"
+blue = "#7c93a8"
+magenta = "#bd6f82"
+cyan = "#7fa39a"
+white = "#b8bcc0"
+
+bright_black = "#4a4f55"
+bright_red = "#d9605a"
+bright_green = "#a9b57f"
+bright_yellow = "#dcc08a"
+bright_blue = "#98aec2"
+bright_magenta = "#d48a9c"
+bright_cyan = "#9cbfb5"
+bright_white = "#e4e6e8"
+
+[font]
+size = 15.0
+family = "JetBrainsMonoNL Nerd Font Propo"
+fallback = ["Apple Color Emoji", "Apple Symbols", "Hiragino Sans"]
+gamma = 1.7
+contrast = 30.0
+bold_is_bright = false
+
+[cursor]
+hollow_cursor_thickness = 0.1
+
+[shell]
+locale = "en_US.UTF-8"
