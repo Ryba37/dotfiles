@@ -20,6 +20,7 @@ local options = {
     swift = { "swift-format" },
     c = { "clang_format" },
     nix = { "nixfmt" },
+    metal = { "clang_format" },
   },
 
   format_on_save = {

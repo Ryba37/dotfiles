@@ -12,5 +12,7 @@
     rustup
     jdk25
     mole-cleaner
+
+    llvmPackages_23.clang-unwrapped
   ];
 }

@@ -2,6 +2,7 @@
   home.packages = with pkgs; [
     neovim
     nixfmt
+    tree-sitter
   ];
   home.sessionVariables.EDITOR = "nvim";
 
