@@ -23,3 +23,11 @@ nix flake update
 ```
 
 and then rebuild
+
+## common issue
+
+if u can't update flake because of sha256, u should try run with path
+
+```sh
+nix flake update --flake path:$HOME/.dotfiles
+```
