@@ -5,6 +5,7 @@
     ./starship
     ./mediocritty
     ./nvim
+    ./clang
   ];
 
   home = {
