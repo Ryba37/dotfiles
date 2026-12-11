@@ -30,4 +30,5 @@ if u can't update flake because of sha256, u should try run with path
 
 ```sh
 nix flake update --flake path:$HOME/.dotfiles
+home-manager switch --flake path:$HOME/.dotfiles/#matvii
 ```
