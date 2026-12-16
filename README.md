@@ -5,15 +5,17 @@
 first build
 
 ```sh
-nix run home-manager/master -- switch --flake .#matvii # change matvii to ur username
+sudo nix run nix-darwin/master#darwin-rebuild -- switch --flake .#someones-mac # change someones-mac to ur hostname
 ```
 
-btw u should change some things in home/default.nix to proper work
+btw u should change some things in darwin/default.nix, flake.nix and home/default.nix to proper work (username, hostname)
+
+if it says smth about /etc/nix/nix.conf or other files in /etc, rename them to *.before-nix-darwin and run again
 
 next rebuilds
 
 ```sh
-home-manager switch --flake .#matvii
+sudo darwin-rebuild switch --flake .
 ```
 
 updating packages
@@ -30,5 +32,5 @@ if u can't update flake because of sha256, u should try run with path
 
 ```sh
 nix flake update --flake path:$HOME/.dotfiles
-home-manager switch --flake path:$HOME/.dotfiles/#matvii
+sudo darwin-rebuild switch --flake path:$HOME/.dotfiles/#someones-mac
 ```
