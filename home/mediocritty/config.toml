@@ -8,8 +8,8 @@ background = "#1b1d20"
 foreground = "#c9cdd1"
 cursor = "#d4d6d8"
 dim_strength = 0.66
-opacity = 0.98
-blur = 4
+opacity = 1.0
+blur = 0
 
 [theme.palette]
 black = "#26292d"
@@ -32,7 +32,7 @@ bright_white = "#e4e6e8"
 
 [font]
 size = 15.0
-family = "JetBrainsMonoNL Nerd Font Propo"
+family = "JetBrainsMonoNL Nerd Font"
 fallback = ["Apple Color Emoji", "Apple Symbols", "Hiragino Sans"]
 gamma = 1.7
 contrast = 30.0

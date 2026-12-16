@@ -1,4 +1,7 @@
 { pkgs, ... }: {
+
+  nixpkgs.config.allowUnfree = true;
+
   home.packages = with pkgs; [
     bun
     eza
@@ -12,5 +15,14 @@
     jdk25
 
     mole-cleaner
+
+    intellij-idea
+    discord
+    obsidian
+    rectangle
+    mos
+    transmission_4-mac
+    betterdisplay
+    coconutbattery
   ];
 }
