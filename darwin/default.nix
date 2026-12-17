@@ -1,4 +1,24 @@
-{ pkgs, ... }: {
+{ pkgs, inputs, ... }:
+let
+  helium = pkgs.callPackage ./helium { };
+in
+{
+
+  environment.systemPackages = [
+    inputs.helium.packages.${pkgs.stdenv.hostPlatform.system}.default
+  ];
+
+  system.activationScripts.postActivation.text = ''
+    /usr/bin/osascript -l JavaScript -e '
+      ObjC.import("AppKit");
+      function run(argv) {
+        const img = $.NSImage.alloc.initWithContentsOfFile(argv[0]);
+        if (img.isNil()) return "icon not loaded";
+        return $.NSWorkspace.sharedWorkspace.setIconForFileOptions(img, argv[1], 0);
+      }
+    ' ${./helium/icon.icns} "/Applications/Nix Apps/Helium.app" || true
+  '';
+
   nixpkgs.hostPlatform = "aarch64-darwin";
   nixpkgs.config.allowUnfree = true;
 
@@ -16,31 +36,24 @@
 
   programs.fish.enable = true;
 
-  system.defaults.dock = {
-    autohide = true;
-    autohide-delay = 0.0;
-    autohide-time-modifier = 0.3;
-    show-recents = false;
-    mru-spaces = false; # не переставлять рабочие столы по частоте использования
-  };
+  fonts.packages = with pkgs; [
+    nerd-fonts.jetbrains-mono
+  ];
 
   system.defaults.trackpad = {
-    Clicking = true; # tap to click
-    TrackpadRightClick = true; # правый клик двумя пальцами
-    TrackpadThreeFingerDrag = true;
+    Clicking = true;
+    TrackpadRightClick = true;
+    TrackpadThreeFingerDrag = false;
+    Dragging = false;
+    DragLock = false;
   };
 
-  # Finder - пример, раскомментируй что нужно
-  # system.defaults.finder = {
-  #   AppleShowAllExtensions = true;
-  #   AppleShowAllFiles = true;          # скрытые файлы
-  #   ShowPathbar = true;
-  #   ShowStatusBar = true;
-  #   FXPreferredViewStyle = "Nlsv";     # Nlsv список, icnv иконки, clmv колонки, Flwv галерея
-  #   FXEnableExtensionChangeWarning = false;
-  #   _FXShowPosixPathInTitle = true;    # полный путь в заголовке окна
-  # };
-  # Все опции: https://nix-darwin.github.io/nix-darwin/manual/ (ищи system.defaults.finder)
+  system.defaults.finder = {
+    AppleShowAllExtensions = true;
+    ShowPathbar = true;
+    FXPreferredViewStyle = "Nlsv";
+    FXEnableExtensionChangeWarning = false;
+  };
 
   system.stateVersion = 6;
 }
